@@ -1,8 +1,11 @@
 ① Chain_Spread
+```
+
+```
 
 ② Chain_Spread_Inside
 
-③ Weight
+③ Weight (Use Default LayoutStyle Chain_Spread)
 
 ④ Chain_Packed
 
