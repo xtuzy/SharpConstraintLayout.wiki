@@ -14,3 +14,8 @@ They are select fast at test. We can see, when have widget too many, android wil
 
 ### SharpConstraintLayout Widget
 see https://github.com/xtuzy/SharpConstraintLayout/issues/22
+
+### Summary
+On mobile, controls is less(<100), you can use it instead of Grid, RelativeLayout, StackLayout. But you can't  use it instead of [WrapPanel](https://learn.microsoft.com/en-us/windows/communitytoolkit/controls/wrappanel) when it have many controls.
+
+On desktop, if you want create ui like VisualStudio, it is suitable as root layout to manage components.
