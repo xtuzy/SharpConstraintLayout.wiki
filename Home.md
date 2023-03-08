@@ -1,11 +1,16 @@
 Welcome to the SharpConstraintLayout wiki! There have some document about api.
-## Use ConstraintSet or NewApi？
-Because i don't want support motionlayout at WPF, i just need more easy code to write constraint.
+## What is FluentConstraintSet/ConstraintSet
+**ConstraintSet** record all descriptions of constraints, these constraints define the relationship between controls. ConstraintLayout according to these constraints to calculate size and position of controls.
 
-In Android, ConstraintSet like a state, it need apply to ConstraintLayout. In WPF, i use Action to replace it, ConstraintSet just a tool to set Constraint for ConstraintLayout, no state, you can use Action to save state.
+**FluentConstraintSet** supply a fluent api for ConstraintSet.
 
-NewApi more simple, code little, i will add more func at it,  a truth is that i want delete ConstraintSet.
-## How to use at ListView
-If the count of items is little, you can create ConstraintLayout as item and listView.Items.Add(item), see [ListViewNestConstraintTest](https://github.com/xtuzy/SharpConstraintLayout/blob/0c9aff4a7f868e37afd61e98f43dcd0245f1b933/SharpConstraintLayout.Example.Reload/ComplexLayoutTestWindow.xaml.cs#L593)
+You can only create constraints in code, if you want hotreload, you can create constraints in event like SizeChanged, c# hotreload will load it when size changed of view.
 
-If count is big, you can create Custom Control, use ConstraintLayout as its Content, then add other control to ConstraintLayout, create some DependencyProperty, then you can use the custom control in DataTemplate of ListView at xaml. see [ScrollTestWindow](https://github.com/xtuzy/SharpConstraintLayout/blob/master/SharpConstraintLayout.Example.Reload/ScrollTestWindow.xaml.cs)
+## Process of using SharpConstraintLayout
+- use `new ConstraintLayout()` create ConstraintLayout
+- use `AddElement()` add control to ConstraintLayout 
+- use `new FluentConstraintSet()` create FluentConstraintSet
+  - use `Clone()` from ConstraintLayout get old constraints and all controls id
+  - use `Select()` select a control, then specify constraints for it, such as `LeftToLeft()`, if no params, mean control's left align with ConstraintLayout's left
+  - use `AppplyTo()` apply FluentConstraintSet to ConstraintLayout
+
