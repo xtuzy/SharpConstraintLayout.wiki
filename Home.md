@@ -1,8 +1,8 @@
 Welcome to the SharpConstraintLayout wiki! There have some document about api.
 ## What is FluentConstraintSet/ConstraintSet
-**ConstraintSet** record all descriptions of constraints, these constraints define the relationship between controls. ConstraintLayout according to these constraints to calculate size and position of controls.
+**ConstraintSet** record all descriptions of constraints, these constraints define the relationship between controls. ConstraintLayout according to these constraints to calculate size and position of controls. it's unit use pixel.
 
-**FluentConstraintSet** supply a fluent api for ConstraintSet.
+**FluentConstraintSet** supply a fluent api for ConstraintSet. it's unit use dp.
 
 You can only create constraints in code, if you want hotreload, you can create constraints in event like SizeChanged, c# hotreload will load it when size changed of view.
 
